@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oussama's Realm</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 40px;
+      padding: 60px 80px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      animation: float 3s ease-in-out infinite;
+      max-width: 600px;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    .emoji {
+      font-size: 100px;
+      display: block;
+      margin-bottom: 20px;
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      75% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+    h1 {
+      color: #fff;
+      font-size: 48px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 30px rgba(255,200,100,0.3);
+    }
+    .subtitle {
+      color: #b8b0ff;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .tagline {
+      color: #ffd78a;
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #f093fb, #f5576c);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 20px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(245, 87, 108, 0.5); }
+    .btn:active { transform: scale(0.95); }
+    .counter { margin-top: 30px; color: rgba(255,255,255,0.4); font-size: 14px; }
+    .sparkle { position: fixed; pointer-events: none; font-size: 24px; animation: sparkleFade 1.5s ease-out forwards; }
+    @keyframes sparkleFade { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-60px) scale(0.3); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="emoji">🤌</span>
+    <h1>Oussama</h1>
+    <p class="subtitle">Chef's Kiss Repository</p>
+    <p class="tagline">"It's not a bug, it's a ✨vibe✨"</p>
+    <button class="btn" onclick="doTheThing()">Click Me (if you dare)</button>
+    <p class="counter" id="counter">0 people dared so far</p>
+  </div>
+  <script>
+    let count = 0;
+    function doTheThing() {
+      count++;
+      document.getElementById('counter').textContent = count + ' people dared so far';
+      const emojis = ['🎉', '🕺', '💃', '🔥', '🚀', '✨', '🍕', '🐸', '🤌', '💅'];
+      for (let i = 0; i < 6; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = (20 + Math.random() * 60) + '%';
+        s.style.top = (20 + Math.random() * 60) + '%';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1500);
+      }
+    }
+  </script>
+</body>
+</html>
